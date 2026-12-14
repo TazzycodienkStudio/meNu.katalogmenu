@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meNu — Jasa Pembuatan Website Katalog Berbasis Kode QR</title>
+  <link rel="stylesheet" href="design.css" />
+  <style>
+    /* ===== BASE & AMBIENT GEN Z PRO BACKGROUND ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f8fafc !important;
+      background-image:
+        linear-gradient(180deg, #090d16 0px, #111827 290px, #f8fafc 291px, #f1f5f9 100%),
+        radial-gradient(#cbd5e1 1px, transparent 1px) !important;
+      background-size: 100% 100%, 24px 24px !important;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Overlay cahaya ambient halus agar latar terasa berdimensi */
+    .ambient-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(236, 72, 153, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.12), transparent 42%);
+    }
+
+    /* Transisi halus saat berpindah halaman / membuka demo */
+    .page-transition-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .page-transition-screen.is-active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .transition-chip {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      transform: translateY(6px);
+      transition: transform 0.28s ease;
+    }
+
+    .page-transition-screen.is-active .transition-chip {
+      transform: translateY(0);
+    }
+
+    /* ===== TOP NAVBAR FROSTED GLASS ===== */
+    .store-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+    }
+
+    .store-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .store-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .store-brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fb923c, #ec4899);
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.8);
+    }
+
+    .store-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .store-nav-links a {
+      position: relative;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .store-nav-links a:not(.store-nav-cta)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316, #ec4899);
+      transition: width 0.24s ease;
+    }
+
+    .store-nav-links a:not(.store-nav-cta):hover {
+      color: #ffffff;
+    }
+
+    .store-nav-links a:not(.store-nav-cta):hover::after {
+      width: 100%;
+    }
+
+    .store-nav-cta {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+    }
+
+    .store-nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.48);
+    }
+
+    .store-nav-cta:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== KARTU PROFIL & BANNER OVERLAY ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      padding-top: 24px !important;
+      padding-bottom: 56px !important;
+    }
+
+    .profile-card {
+      border-radius: 22px !important;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 24px 55px -18px rgba(15, 23, 42, 0.2) !important;
+      background: rgba(255, 255, 255, 0.97) !important;
+    }
+
+    .banner-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-img {
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-card:hover .banner-img {
+      transform: scale(1.035);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 13, 22, 0.18) 0%,
+        rgba(9, 13, 22, 0.08) 50%,
+        rgba(9, 13, 22, 0.58) 100%
+      ) !important;
+      pointer-events: none;
+    }
+
+    .avatar {
+      border: 4px solid #ffffff !important;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22) !important;
+      transition: transform 0.25s ease !important;
+    }
+
+    .avatar:hover {
+      transform: scale(1.04) rotate(-1deg);
+    }
+
+    /* ===== KEUNGGULAN UTAMA (BENTO CARDS) ===== */
+    .qr-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .qr-pill-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .qr-pill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(251, 146, 60, 0.12) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+
+    .qr-pill-card:hover {
+      transform: translateY(-4px);
+      border-color: #fdba74;
+      box-shadow: 0 14px 28px -12px rgba(234, 88, 12, 0.18);
+    }
+
+    .qr-pill-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .qr-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #ea580c;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .qr-pill-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .qr-pill-card span {
+      display: block;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    /* ===== EFEK KLIK TOMBOL BAWAAN ===== */
+    .btn {
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .btn:active {
+      transform: scale(0.96) !important;
+    }
+
+    /* ===== SECTION PEMESANAN / PRICING ===== */
+    .store-section {
+      margin-top: 26px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 26px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 16px 36px -16px rgba(15, 23, 42, 0.1);
+    }
+
+    .store-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .store-section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #0f172a;
+    }
+
+    .store-section-head p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      position: relative;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 20px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 36px -14px rgba(15, 23, 42, 0.16);
+      border-color: #fdba74;
+    }
+
+    .price-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .price-card.popular {
+      border: 2px solid #ea580c;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%);
+      box-shadow: 0 18px 36px -14px rgba(234, 88, 12, 0.24);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+    }
+
+    .plan-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .plan-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ea580c;
+      margin-bottom: 4px;
+    }
+
+    .plan-price small {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 14px 0;
+      margin: 12px 0 18px;
+      border-top: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    .plan-features li::before {
+      content: "✓ ";
+      color: #16a34a;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .btn-order-wa {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid #ea580c;
+      color: #ea580c;
+      background: #fff7ed;
+      transition: all 0.2s ease;
+    }
+
+    .btn-order-wa:hover {
+      background: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.28);
+    }
+
+    .btn-order-wa:active {
+      transform: scale(0.97);
+    }
+
+    .price-card.popular .btn-order-wa {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+    }
+
+    /* ===== ALUR PEMESANAN 3 LANGKAH ===== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .step-box:hover {
+      transform: translateY(-3px);
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    /* ===== PORTOFOLIO / CONTOH KATALOG ===== */
+    .reviews-section {
+      margin-top: 26px !important;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 26px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 16px 36px -16px rgba(15, 23, 42, 0.1);
+    }
+
+    .review-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: #fdba74 !important;
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    .review-card:active {
+      transform: scale(0.985) !important;
+    }
+
+    .demo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 768px) {
+      .store-nav-links a:not(.store-nav-cta) {
+        display: none;
+      }
+
+      .qr-highlights,
+      .pricing-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- OVERLAY AMBIENT & TRANSISI HALAMAN -->
+  <div class="ambient-overlay"></div>
+  <div class="page-transition-screen" id="pageTransition">
+    <div class="transition-chip" id="transitionLabel">Membuka Katalog...</div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="store-navbar">
+    <div class="store-nav-inner">
+      <a href="#" class="store-brand">
+        <span class="store-brand-dot"></span>
+        <span>meNu • QR Catalog Studio</span>
+      </a>
+      <div class="store-nav-links">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#paketHarga">Paket Harga</a>
+        <a href="#caraOrder">Cara Order</a>
+        <a href="#reviewsSection">Demo Katalog</a>
+        <a href="#paketHarga" class="store-nav-cta">Pesan Sekarang</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- KARTU PROFIL UTAMA + BANNER -->
+    <header class="profile-card">
+      <div class="banner-wrapper">
+        <img
+          src="bnerrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr.jpeg"
+          alt="Banner Jasa Web Katalog QR meNu"
+          class="banner-img"
+        />
+        <div class="banner-overlay"></div>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-header">
+          <img
+            src="abjad.jpeg"
+            alt="Foto Profil meNu"
+            class="avatar"
+            id="avatarImg"
+          />
+          <div class="profile-info">
+            <div class="title-row">
+              <h1 id="companyName">meNu</h1>
+              <span class="badge">Jasa Web Katalog QR • Terverifikasi</span>
+            </div>
+            <p class="bio" id="companyBio">
+              Jasa pembuatan website katalog berbasis kode QR yang praktis dan modern untuk UMKM, warung makan, kafe, dan toko. Pelanggan cukup scan QR di HP untuk melihat daftar menu/produk, menghitung pesanan, dan checkout lebih cepat.
+            </p>
+          </div>
+        </div>
+
+        <!-- KEUNGGULAN UTAMA LAYANAN QR -->
+        <div class="qr-highlights" id="keunggulan">
+          <div class="qr-pill-card">
+            <div class="qr-pill-icon">QR</div>
+            <strong>Scan Instan Tanpa Aplikasi</strong>
+            <span>Langsung terbuka di browser HP pelanggan begitu kode QR meja atau kasir dipindai.</span>
+          </div>
+          <div class="qr-pill-card">
+            <div class="qr-pill-icon">↻</div>
+            <strong>Update Mudah Tanpa Cetak Ulang</strong>
+            <span>Ganti harga, foto, atau item menu kapan saja tanpa perlu mencetak ulang stiker QR.</span>
+          </div>
+          <div class="qr-pill-card">
+            <div class="qr-pill-icon">🛒</div>
+            <strong>Fitur Keranjang &amp; Total Otomatis</strong>
+            <span>Pelanggan bisa memilih item dan melihat rincian total belanja secara langsung.</span>
+          </div>
+        </div>
+
+        <!-- INFORMASI DASAR -->
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="label">Layanan Instagram</span>
+            <span class="value" id="companyEmail">@menu212026</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Layanan Tiktok</span>
+            <span class="value" id="companyEmail">@me_nu21</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Konsultasi &amp; Order WhatsApp</span>
+            <span class="value" id="companyPhone">+62 819-0495-3361</span>
+          </div>
+        </div>
+
+        <!-- STATISTIK JASA -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h3>01</h3>
+            <p>Katalog QR Dibuat</p>
+          </div>
+          <div class="stat-box">
+            <h3>01</h3>
+            <p>Kategori Usaha</p>
+          </div>
+          <div class="stat-box">
+            <h3>08</h3>
+            <p>Ulasan Klien</p>
+          </div>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="btnEdit">Edit Profil</button>
+          <button class="btn btn-secondary" id="btnReviews">Lihat Demo &amp; Ulasan</button>
+          <button class="btn btn-danger" id="btnLogout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAKET PEMESANAN JASA WEB KATALOG QR -->
+    <section class="store-section" id="paketHarga">
+      <div class="store-section-head">
+        <div>
+          <h2>Pilih Paket Pembuatan Web Katalog QR</h2>
+          <p>Sekali bayar untuk pembuatan awal — desain rapi, cepat diakses di HP, dan siap pakai</p>
+        </div>
+        <span class="badge">Gratis Konsultasi Konsep</span>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- PAKET 1 -->
+        <div class="price-card">
+          <div>
+            <h3 class="plan-name">Paket Starter UMKM</h3>
+            <p class="plan-desc">Cocok untuk warung makan, kedai kopi, atau toko dengan daftar menu ringkas.</p>
+            <div class="plan-price">Rp 150.000 <small>/ paket</small></div>
+            <ul class="plan-features">
+              <li>Hingga 15 item menu / produk</li>
+              <li>1 Kode QR siap cetak (PNG &amp; PDF)</li>
+              <li>Profil usaha, jam buka &amp; kontak WA</li>
+              <li>Tampilan responsif khusus HP</li>
+              <li>1x revisi ringan gratis</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/6281904953361?text=Halo%20meNu,%20saya%20tertarik%20pesan%20Paket%20Starter%20UMKM%20untuk%20Web%20Katalog%20QR."
+            target="_blank"
+            class="btn-order-wa"
+          >
+            Pesan Paket Starter →
+          </a>
+        </div>
+
+        <!-- PAKET 2 (POPULER) -->
+        <div class="price-card popular">
+          <span class="popular-ribbon">Paling Laris</span>
+          <div>
+            <h3 class="plan-name">Paket Bisnis Interaktif</h3>
+            <p class="plan-desc">Pilihan favorit resto &amp; rumah makan dengan fitur keranjang hitung pesanan.</p>
+            <div class="plan-price">Rp 300.000 <small>/ paket</small></div>
+            <ul class="plan-features">
+              <li>Hingga 40 item + kategori terpisah</li>
+              <li>Keranjang pesanan &amp; hitung total otomatis</li>
+              <li>Custom warna &amp; banner identitas usaha</li>
+              <li>Kode QR + desain kartu meja siap cetak</li>
+              <li>3x revisi &amp; bantuan update menu</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/6281904953361?text=Halo%20meNu,%20saya%20tertarik%20pesan%20Paket%20Bisnis%20Interaktif%20untuk%20Web%20Katalog%20QR."
+            target="_blank"
+            class="btn-order-wa"
+          >
+            Pesan Paket Bisnis →
+          </a>
+        </div>
+
+        <!-- PAKET 3 -->
+        <div class="price-card">
+          <div>
+            <h3 class="plan-name">Paket Custom Pro</h3>
+            <p class="plan-desc">Untuk usaha berkembang yang butuh fitur khusus, struk digital, atau banyak cabang.</p>
+            <div class="plan-price">Rp 500.000+ <small>/ custom</small></div>
+            <ul class="plan-features">
+              <li>Item menu &amp; kategori tanpa batas</li>
+              <li>Struk pesanan digital / checkout WA</li>
+              <li>Custom nama link &amp; tampilan eksklusif</li>
+              <li>Prioritas maintenance &amp; perbaikan bug</li>
+              <li>Konsultasi penuh sampai siap jalan</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/6281904953361?text=Halo%20meNu,%20saya%20ingin%20konsultasi%20Paket%20Custom%20Pro%20Web%20Katalog%20QR."
+            target="_blank"
+            class="btn-order-wa"
+          >
+            Konsultasi Custom →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR PEMESANAN -->
+    <section class="store-section" id="caraOrder">
+      <div class="store-section-head">
+        <div>
+          <h2>Cara Pemesanan Mudah &amp; Cepat</h2>
+          <p>Hanya 3 langkah singkat sampai katalog QR usaha kamu siap dipajang</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Pilih Paket &amp; Kirim Data</h4>
+            <p>Kirim daftar menu, harga, foto produk, serta info kontak usahamu lewat WhatsApp.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Proses Desain &amp; Pembuatan</h4>
+            <p>Tim kami menyusun tampilan katalog responsif dan membuatkan kode QR khusus usahamu.</p>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Cek Hasil &amp; Siap Dipakai</h4>
+            <p>Setelah sesuai, file kode QR siap dicetak untuk meja, kasir, atau dibagikan ke pelanggan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTOFOLIO / CONTOH KATALOG QR & ULASAN -->
+    <section class="reviews-section" id="reviewsSection">
+      <div class="section-header">
+        <h2>Live Demo Katalog QR &amp; Portofolio Klien</h2>
+        <span class="sub-text">Klik kartu di bawah untuk mencoba langsung simulasi katalog &amp; keranjang pesanan</span>
+      </div>
+
+      <div class="review-list">
+        <a href="tes.html" class="review-card" id="demoCatalogLink">
+          <div class="review-top">
+            <div class="reviewer-profile">
+              <img
+                src="WhatsApp Image 2026-11-24 at 20.11.40.jpeg"
+                alt="Foto Profil Muaro"
+                class="review-avatar"
+              />
+              <div>
+                <h4>Muaro — Nasi Padang <span class="demo-tag">Coba Live Demo</span></h4>
+                <span class="client-role">Katalog Kuliner Interaktif • Rating 4.9 ★ (6 Makanan &amp; 3 Minuman)</span>
+              </div>
+            </div>
+            <span class="link-badge">Buka Demo Katalog →</span>
+          </div>
+          <p class="review-text">
+            "Warung Nasi Padang kami menyajikan hidangan khas Minangkabau dengan cita rasa autentik dan kualitas terbaik."
+          </p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL EDIT PROFIL -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h3>Edit Profil Jasa</h3>
+      <form id="editForm">
+        <label>Nama Brand / Jasa</label>
+        <input type="text" id="inputName" required />
+
+        <label>Bio / Deskripsi Singkat</label>
+        <textarea id="inputBio" rows="3" required></textarea>
+
+        <label>Email</label>
+        <input type="email" id="inputEmail" required />
+
+        <label>No. HP / WhatsApp</label>
+        <input type="text" id="inputPhone" required />
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Transisi halus saat klik link demo internal atau tombol paket WA
+    (function () {
+      const overlay = document.getElementById("pageTransition");
+      const label = document.getElementById("transitionLabel");
+      const demoLink = document.getElementById("demoCatalogLink");
+
+      if (demoLink && overlay && label) {
+        demoLink.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (!href) return;
+          e.preventDefault();
+          label.textContent = "Membuka Demo Muaro...";
+          overlay.classList.add("is-active");
+          setTimeout(() => {
+            window.location.href = href;
+          }, 220);
+        });
+      }
+
+      document.querySelectorAll(".btn-order-wa").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          if (!overlay || !label) return;
+          label.textContent = "Menyiapkan Pesan WhatsApp...";
+          overlay.classList.add("is-active");
+          setTimeout(() => {
+            overlay.classList.remove("is-active");
+          }, 700);
+        });
+      });
+    })();
+  </script>
+  <script src="layout.js"></script>
+</body>
+</html>

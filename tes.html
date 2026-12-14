@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muaro - Katalog meNu</title>
+  <link rel="stylesheet" href="design.css" />
+  <style>
+    /* ===== LATAR BELAKANG MOTIF BATIK NUSANTARA ===== */
+    body.toko-bakso-bg {
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f6ebd9 !important;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(180, 83, 9, 0.16), transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%239a3412' stroke-opacity='0.18' stroke-width='1.35'%3E%3Cellipse cx='24' cy='24' rx='14' ry='8' transform='rotate(-45 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='14' ry='8' transform='rotate(45 24 24)'/%3E%3Cellipse cx='72' cy='24' rx='14' ry='8' transform='rotate(-45 72 24)'/%3E%3Cellipse cx='72' cy='24' rx='14' ry='8' transform='rotate(45 72 24)'/%3E%3Ccircle cx='48' cy='48' r='11' stroke='%23b45309' stroke-opacity='0.2'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23b45309' fill-opacity='0.16' stroke='none'/%3E%3Cellipse cx='24' cy='72' rx='14' ry='8' transform='rotate(-45 24 72)'/%3E%3Cellipse cx='24' cy='72' rx='14' ry='8' transform='rotate(45 24 72)'/%3E%3Cellipse cx='72' cy='72' rx='14' ry='8' transform='rotate(-45 72 72)'/%3E%3Cellipse cx='72' cy='72' rx='14' ry='8' transform='rotate(45 72 72)'/%3E%3Cpath d='M0 48 L48 0 L96 48 L48 96 Z' stroke='%237c2d12' stroke-opacity='0.12' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-size: 100% 100%, 96px 96px !important;
+      background-repeat: no-repeat, repeat !important;
+      color: #1e293b;
+    }
+
+    .container {
+      padding-top: 22px !important;
+      padding-bottom: 56px !important;
+    }
+
+    /* ===== KARTU PROFIL & BANNER OVERLAY ===== */
+    .profile-card {
+      border-radius: 18px !important;
+      overflow: hidden;
+      background: rgba(255, 252, 247, 0.96) !important;
+      border: 1px solid rgba(180, 83, 9, 0.25) !important;
+      box-shadow: 0 22px 45px -16px rgba(69, 26, 3, 0.2) !important;
+    }
+
+    .banner-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-img {
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .profile-card:hover .banner-img {
+      transform: scale(1.03);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 15, 9, 0.28) 0%,
+        rgba(28, 15, 9, 0.12) 45%,
+        rgba(28, 15, 9, 0.65) 100%
+      ) !important;
+      pointer-events: none;
+    }
+
+    .back-link-floating {
+      backdrop-filter: blur(8px);
+      background: rgba(28, 15, 9, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      transition: transform 0.2s ease, background 0.2s ease !important;
+    }
+
+    .back-link-floating:hover {
+      background: #ea580c !important;
+      transform: translateX(-2px);
+    }
+
+    .avatar {
+      border: 4px solid #ffffff !important;
+      box-shadow: 0 10px 24px rgba(28, 15, 9, 0.2) !important;
+    }
+
+    .contact-item {
+      border-radius: 12px !important;
+      border: 1px solid #e7d8c9 !important;
+      background: #fdfaf6 !important;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: #fdba74 !important;
+      background: #fff7ed !important;
+    }
+
+    .maps-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .maps-link:hover .contact-item {
+      border-color: #ea580c !important;
+      background: #fff7ed !important;
+      transform: translateY(-2px);
+    }
+
+    .maps-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ea580c;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    /* ===== STICKY ORDER BAR ===== */
+    .sticky-order-bar {
+      background: rgba(255, 252, 247, 0.94) !important;
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(180, 83, 9, 0.28) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 14px 32px -10px rgba(69, 26, 3, 0.16) !important;
+    }
+
+    /* ===== SECTION MENU ===== */
+    .menu-section {
+      margin-top: 24px !important;
+      background: rgba(255, 252, 247, 0.92);
+      border-radius: 18px;
+      padding: 24px;
+      border: 2px solid rgba(180, 83, 9, 0.22);
+      box-shadow: 0 14px 34px -14px rgba(69, 26, 3, 0.14);
+    }
+
+    .padang-note-box {
+      margin: 4px 0 22px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #fff7ed 0%, #fffaf5 100%);
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #c2410c;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #431407;
+      line-height: 1.5;
+    }
+
+    .catalog-card {
+      border-radius: 14px !important;
+      overflow: hidden;
+      border: 1px solid #e6d2b8 !important;
+      background: #ffffff !important;
+      box-shadow: 0 6px 18px -8px rgba(69, 26, 3, 0.1) !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: #ea580c !important;
+    }
+
+    .catalog-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-img {
+      display: block;
+      width: 100%;
+      transition: transform 0.45s ease !important;
+    }
+
+    .catalog-card:hover .catalog-img {
+      transform: scale(1.06) !important;
+    }
+
+    .catalog-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(28, 15, 9, 0.36) 100%);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* ===== FORM PEMESANAN DI MODAL ===== */
+    .customer-checkout-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkout-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .delivery-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .delivery-option-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+
+    .delivery-option-card input {
+      accent-color: #ea580c;
+      margin: 0;
+    }
+
+    .checkout-input,
+    .checkout-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .checkout-error {
+      font-size: 0.8rem;
+      color: #dc2626;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Pastikan Minuman selalu tampil */
+    #drinkTitle.category-title {
+      display: block !important;
+      visibility: visible !important;
+    }
+
+    #drinkGrid.catalog-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+      align-items: stretch !important;
+      visibility: visible !important;
+    }
+
+    @media (max-width: 768px) {
+      .menu-section {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      #drinkGrid.catalog-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .delivery-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="toko-bakso-bg">
+  <div class="container">
+    <!-- HEADER TOKO -->
+    <div class="profile-card">
+      <div class="banner-wrapper">
+        <img src="banereee.jpeg" alt="Banner Nasi Padang Muaro" class="banner-img" />
+        <div class="banner-overlay"></div>
+        <a href="kerangka.html" class="back-link-floating">← Kembali ke Profil meNu</a>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-header">
+          <img src="WhatsApp Image 2026-11-24 at 20.11.40.jpeg" alt="Foto Profil Muaro" class="avatar" />
+          <div class="profile-info">
+            <div class="title-row">
+              <h1>Muaro</h1>
+              <span class="badge">Mitra Kuliner • 4.9 ★</span>
+            </div>
+            <p class="bio">
+              Warung Nasi Padang kami menyajikan hidangan khas Minangkabau dengan cita rasa autentik dan kualitas terbaik.
+            </p>
+          </div>
+        </div>
+
+        <!-- ALAMAT LENGKAP & INFO TOKO -->
+        <div class="contact-grid">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Sumedang+-+Cibeureum+No.56,+Empangsari,+Kec.+Tawang,+Kota+Tasikmalaya,+Jawa+Barat+46113"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="maps-link contact-full"
+            title="Buka lokasi di Google Maps"
+          >
+            <div class="contact-item">
+              <span class="label">Alamat Lengkap</span>
+              <span class="value">
+                Jl. Raya Sumedang - Cibeureum No.56, Empangsari, Kec. Tawang, Kota Tasikmalaya, Jawa Barat 46113 · 130,0 m
+              </span>
+              <span class="maps-hint">📍 Klik untuk buka Google Maps</span>
+            </div>
+          </a>
+          <div class="contact-item">
+            <span class="label">Jam Buka</span>
+            <span class="value">10.30 – 20.30 WIB (Setiap Hari)</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Kontak / WhatsApp</span>
+            <span class="value">0812-6664-9675</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STICKY ORDER BAR -->
+    <div class="sticky-order-bar" id="stickyOrderBar">
+      <button type="button" class="sticky-cart-trigger" id="btnOpenCart" title="Buka Rincian Total Pesanan">
+        <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Gambar Keranjang" class="cart-icon-img" />
+        <span class="cart-badge-num" id="cartCount">0</span>
+      </button>
+
+      <div class="sticky-order-info">
+        <span class="sticky-label">Total Pesanan (<span id="distinctItemCount">0</span> jenis menu)</span>
+        <strong class="sticky-total" id="stickyTotalPrice">Rp 0</strong>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-sm" id="btnOpenCartDetail">
+        Lihat Pesanan
+      </button>
+    </div>
+
+    <!-- DAFTAR MENU -->
+    <section class="menu-section">
+      <div class="section-header">
+        <h2>Daftar Menu Nasi Padang Muaro</h2>
+        <span class="sub-text" id="menuSummaryText">12 Makanan &amp; 3 Minuman • Klik keranjang pada menu</span>
+      </div>
+
+      <div class="padang-note-box">
+        <strong>Catatan:</strong> Setiap pembelian paket nasi/lauk sudah termasuk pelengkap khas Padang (sambal cabai, daun singkong rebus, kuah bumbu/gulai, dan pelengkap lainnya).
+      </div>
+
+      <h3 class="category-title" id="foodTitle">Makanan (12 Menu)</h3>
+      <div class="catalog-grid" id="foodGrid">
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="image.png" alt="Nasi" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>1. Nasi Putih (Termasuk Pelengkap)</h5>
+              <p>Nasi putih hangat pulen yang sudah termasuk sambal, daun singkong rebus, kuah gulai, dan pelengkap khas Padang lainnya.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 5.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Nasi Putih (Termasuk Pelengkap)" data-price="5000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="ayam goreng kremes.jpeg" alt="Ayam goreng kremes" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>2. Ayam goreng kremes</h5>
+              <p>Ayam goreng gurih berbumbu rempah dengan taburan kremesan renyah.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 8.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Ayam goreng kremes" data-price="8000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="ayam chili padi.jpeg" alt="Ayam chili padi" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>3. Ayam chili padi</h5>
+              <p>Potongan ayam dengan balutan sambal cabai hijau/rawit pedas segar.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 8.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Ayam chili padi" data-price="8000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="ikan kembung goreng.jpeg" alt="Ikan kembung goreng" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>4. Ikan kembung goreng</h5>
+              <p>Ikan kembung segar digoreng garing dengan cita rasa gurih khas rumahan.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 6.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Ikan kembung goreng" data-price="6000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="perkedel.jpeg" alt="Perkedel" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>5. Perkedel</h5>
+              <p>Perkedel kentang lembut gurih yang digoreng pas hingga bagian luarnya kecokelatan.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 2.500</span>
+              <button type="button" class="menu-cart-btn" data-name="Perkedel" data-price="2500">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="rendang.jpeg" alt="Rendang" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>6. Rendang</h5>
+              <p>Daging sapi empuk yang dimasak lama dengan bumbu rempah dan santan khas Minang.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 9.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Rendang" data-price="9000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="endog balado.jpeg" alt="Telur balado" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>7. Telur balado</h5>
+              <p>Telur rebus goreng berkulit renyah dengan balutan sambal balado merah yang pedas, gurih, dan segar.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 3.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Telur balado" data-price="3000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="lele.jpeg" alt="Lele" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>8. Lele</h5>
+              <p>Ikan berbumbu rempah khas Padang yang digoreng hingga gurih dan renyah.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 8.500</span>
+              <button type="button" class="menu-cart-btn" data-name="Lele" data-price="8500">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="ayam seru.jpeg" alt="Ayam serundeng" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>9. Ayam serundeng</h5>
+              <p>Ayam berbumbu rempah khas Padang dengan taburan serundeng kelapa yang gurih dan nikmat.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 8.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Ayam serundeng" data-price="8000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="WhatsApp Image 2026-11-27 at 09.39.30.jpeg" alt="Ayam bakar" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>10. Ayam bakar</h5>
+              <p>Ayam berbumbu rempah khas Padang yang dibakar hingga harum dengan cita rasa gurih dan sedikit manis.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 8.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Ayam bakar" data-price="8000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="WhatsApp Image 2026-11-27 at 09.44.06.jpeg" alt="Ikan pindang balado" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>11. Ikan pindang balado</h5>
+              <p>Ikan pindang yang digoreng dan disiram sambal balado pedas, gurih, dengan cita rasa khas Padang.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 5.000</span>
+              <button type="button" class="menu-cart-btn" data-name="ikan pindang balado" data-price="5000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="WhatsApp Image 2026-11-27 at 09.41.13.jpeg" alt="Telur dadar" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>12. Telur dadar</h5>
+              <p>Telur dadar berbumbu yang digoreng hingga matang, gurih, dan nikmat.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 4.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Telur dadar" data-price="4000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title" id="drinkTitle">Minuman (3 Menu)</h3>
+      <div class="catalog-grid" id="drinkGrid">
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="teh dingin.jpeg" alt="Es Teh Manis" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>1. Es Teh Manis</h5>
+              <p>Teh dingin segar tanpa bikin enek, pas buat menemani santapan Padang yang gurih dan pedas.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 6.500</span>
+              <button type="button" class="menu-cart-btn" data-name="Es Teh Manis" data-price="6500">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="teh angat.jpeg" alt="Teh Hangat" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>2. Teh hangat manis. </h5>
+              <p>Teh hangat manis pas yang bikin tenggorokan nyaman setelah makan hidangan gurih dan pedas.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 6.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Teh hangat manis" data-price="6000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="catalog-img-wrap">
+            <img src="air .jpeg" alt="Air Mineral" class="catalog-img" />
+            <div class="catalog-img-overlay"></div>
+          </div>
+          <div class="catalog-body">
+            <div>
+              <h5>3. Air mineral</h5>
+              <p>Air mineral dingin atau suhu ruang yang menyegarkan.</p>
+            </div>
+            <div class="catalog-footer">
+              <span class="price-tag">Rp 5.000</span>
+              <button type="button" class="menu-cart-btn" data-name="Air Mineral" data-price="5000">
+                <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Keranjang" class="mini-cart-img" />
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL RINCIAN TOTAL PESANAN -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content cart-modal-box">
+      <div class="cart-modal-header">
+        <h3>Rincian Total Pesanan</h3>
+        <button type="button" class="btn-close-x" id="btnCloseCart">✕</button>
+      </div>
+      <div id="cartItemsList" class="cart-items-list"></div>
+      <div class="cart-total-row">
+        <span>Total Pesanan</span>
+        <strong id="cartTotalPrice">Rp 0</strong>
+      </div>
+
+      <div class="customer-checkout-box" id="customerCheckoutBox">
+        <div>
+          <label class="checkout-label">Metode Pesanan</label>
+          <div class="delivery-options">
+            <label class="delivery-option-card">
+              <input type="radio" name="orderMethod" value="Ambil Sendiri" checked />
+              <span>Ambil Sendiri</span>
+            </label>
+            <label class="delivery-option-card">
+              <input type="radio" name="orderMethod" value="Diantar" />
+              <span>Diantar ke Alamat</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="customerName" class="checkout-label">Nama Pemesan *</label>
+          <input
+            type="text"
+            id="customerName"
+            name="muaro_customer_name"
+            class="checkout-input"
+            placeholder="Masukkan nama Anda"
+            autocomplete="off"
+          />
+          <div class="checkout-error" id="nameError">Nama pemesan wajib diisi.</div>
+        </div>
+
+        <div id="deliveryAddressGroup" style="display: none;">
+          <label for="customerAddress" class="checkout-label">Alamat Pengantaran *</label>
+          <textarea
+            id="customerAddress"
+            name="muaro_customer_address"
+            class="checkout-textarea"
+            rows="2"
+            placeholder="Masukkan alamat lengkap, nomor rumah, atau patokan"
+            autocomplete="off"
+          ></textarea>
+          <div class="checkout-error" id="addressError">Alamat pengantaran wajib diisi jika pesanan diantar.</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnClearCart">Kosongkan</button>
+        <button type="button" class="btn btn-primary" id="btnCheckout">Konfirmasi Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="layout.js"></script>
+</body>
+</html>
